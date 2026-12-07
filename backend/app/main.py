@@ -9,6 +9,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
+from app.evidence.router import evidence_error_handler, router as evidence_router
+from app.evidence.service import EvidenceError
 from app.routers import ROUTERS
 from app.store import store
 
@@ -21,6 +23,11 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# 资格成绩封包子系统（培训成绩封包→领取号→认证调阅签认→换证证据登记）。
+# 其路径含多段固定前缀，必须先于通用 /api/{module}/{entry_id} 动态路由注册。
+app.include_router(evidence_router)
+app.add_exception_handler(EvidenceError, evidence_error_handler)
 
 @app.get("/api/health")
 def health() -> dict[str, object]:

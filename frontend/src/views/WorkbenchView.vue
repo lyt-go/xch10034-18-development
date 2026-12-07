@@ -6,6 +6,22 @@
         <p class="page-desc">{{ meta.desc }}</p>
       </div>
       <div class="page-actions">
+        <RouterLink
+          v-if="moduleKey === 'personnel_train'"
+          to="/training-evidence"
+          class="btn primary evidence-entry"
+          data-testid="goto-training-evidence"
+        >
+          成绩封包·领取号导出
+        </RouterLink>
+        <RouterLink
+          v-else-if="moduleKey === 'lab_accredit'"
+          to="/certification-evidence"
+          class="btn primary evidence-entry"
+          data-testid="goto-certification-evidence"
+        >
+          领取号调阅·换证签认
+        </RouterLink>
         <button class="btn primary" data-testid="open-create" type="button" @click="openCreate">
           登记{{ meta.entity }}
         </button>
@@ -192,3 +208,12 @@ async function reload() {
 
 onMounted(reload)
 </script>
+
+<style scoped>
+.evidence-entry {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+</style>
